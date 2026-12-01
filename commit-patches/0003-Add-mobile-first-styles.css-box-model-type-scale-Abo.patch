@@ -1,0 +1,327 @@
+From 9ae517ed92385c377ae6a1aef63b9531c655df2f Mon Sep 17 00:00:00 2001
+From: Wayne Matongera <320526924+matongeraw@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 08:30:23 +0000
+Subject: [PATCH 3/7] Add mobile-first styles.css: box model, type scale, About
+ layout, skills grid and min-width media queries
+
+---
+ Student_Portfolio.html |   7 +-
+ styles.css             | 276 ++++++++++++++++++++++++-----------------
+ 2 files changed, 166 insertions(+), 117 deletions(-)
+
+diff --git a/Student_Portfolio.html b/Student_Portfolio.html
+index 307c520..1f58bc3 100644
+--- a/Student_Portfolio.html
++++ b/Student_Portfolio.html
+@@ -5,6 +5,7 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="description" content="Personal portfolio of Wayne Matongera, a Computer Information Systems student interested in software development, technology design and practical digital solutions.">
+     <title>Wayne Matongera | CIS Student Portfolio</title>
++    <link rel="stylesheet" href="styles.css">
+ </head>
+ <body>
+     <header>
+@@ -26,8 +27,8 @@
+     <main>
+         <section id="about" aria-labelledby="about-heading">
+             <h2 id="about-heading">About Me</h2>
+-            <div>
+-                <img src="images/avatar.svg" alt="Illustrated avatar showing the initials WM" width="200" height="200">
++            <div class="about-layout">
++                <img class="avatar" src="images/avatar.svg" alt="Illustrated avatar showing the initials WM" width="200" height="200">
+                 <article>
+                     <h3>Who I Am</h3>
+                     <p>
+@@ -51,7 +52,7 @@
+ 
+         <section id="skills" aria-labelledby="skills-heading">
+             <h2 id="skills-heading">Skills</h2>
+-            <ul>
++            <ul class="skills-list">
+                 <li>HTML and Web Development</li>
+                 <li>Python Programming</li>
+                 <li>SQL and Database Management</li>
+diff --git a/styles.css b/styles.css
+index 75743be..6e72010 100644
+--- a/styles.css
++++ b/styles.css
+@@ -1,114 +1,162 @@
+-* {
+-    box-sizing: border-box;
+-}
+-
+-html {
+-    scroll-behavior: smooth;
+-}
+-
+-body {
+-    margin: 0;
+-    background-color: #f1f5f9;
+-    color: #1e293b;
+-    font-family: Arial, Helvetica, sans-serif;
+-    font-size: 1rem;
+-    line-height: 1.6;
+-}
+-
+-main {
+-    width: calc(100% - 2rem);
+-    max-width: 72rem;
+-    margin: 0 auto;
+-    padding: 1rem 0;
+-}
+-
+-section {
+-    margin: 1rem 0;
+-    padding: 1.25rem;
+-    border: 1px solid #cbd5e1;
+-    border-radius: 0.75rem;
+-    background-color: #ffffff;
+-    box-shadow: 0 0.25rem 0.75rem rgb(15 23 42 / 6%);
+-}
+-
+-h2 {
+-    margin: 0 0 0.75rem;
+-    color: #0f172a;
+-    font-size: 1.5rem;
+-    line-height: 1.25;
+-}
+-
+-h3 {
+-    margin: 1rem 0 0.5rem;
+-    color: #334155;
+-    font-size: 1.125rem;
+-}
+-
+-p {
+-    margin: 0 0 1rem;
+-}
+-
+-article p:last-child,
+-section > p:last-of-type {
+-    margin-bottom: 0;
+-}
+-
+-.skills-list {
+-    display: grid;
+-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+-    gap: 0.75rem;
+-    margin: 0;
+-    padding: 0;
+-    list-style: none;
+-}
+-
+-.skills-list li {
+-    padding: 0.85rem 1rem;
+-    border: 1px solid #cbd5e1;
+-    border-left: 0.25rem solid #1d4ed8;
+-    border-radius: 0.375rem;
+-    background-color: #f8fafc;
+-    font-weight: 600;
+-}
+-
+-input,
+-textarea,
+-button {
+-    font: inherit;
+-}
+-
+-footer {
+-    padding: 1.25rem 1rem;
+-    background-color: #e2e8f0;
+-    color: #334155;
+-    text-align: center;
+-}
+-
+-footer p {
+-    margin: 0;
+-}
+-
+-@media (min-width: 48rem) {
+-    main {
+-        padding: 2rem 0;
+-    }
+-
+-    section {
+-        margin: 1.5rem 0;
+-        padding: 1.75rem 2rem;
+-    }
+-
+-    h2 {
+-        font-size: 1.75rem;
+-    }
+-}
+-
+-@media (min-width: 80rem) {
+-    main {
+-        padding: 2.5rem 0;
+-    }
+-
+-    .skills-list {
+-        grid-template-columns: repeat(5, minmax(0, 1fr));
+-    }
+-}
++/* Custom CSS: page defaults, About layout, skills grid, footer.
++   The header and contact form are styled with Tailwind utilities in the HTML.
++   Selectors are scoped under main so Tailwind's preflight reset cannot override them. */
++
++/* ---------- Base (mobile-first) ---------- */
++*,
++*::before,
++*::after {
++    box-sizing: border-box;
++}
++
++html {
++    scroll-behavior: smooth;
++    scroll-padding-top: 1rem;
++}
++
++body {
++    margin: 0;
++    background-color: #f1f5f9;
++    color: #1e293b;
++    font-family: Arial, Helvetica, sans-serif;
++    font-size: 1rem;
++    line-height: 1.6;
++}
++
++img {
++    max-width: 100%;
++    height: auto;
++}
++
++main {
++    width: calc(100% - 2rem);
++    max-width: 72rem;
++    margin: 0 auto;
++    padding: 1rem 0;
++}
++
++main section {
++    margin: 1rem 0;
++    padding: 1.25rem;
++    border: 1px solid #cbd5e1;
++    border-radius: 0.75rem;
++    background-color: #ffffff;
++    box-shadow: 0 0.25rem 0.75rem rgb(15 23 42 / 6%);
++}
++
++main h2 {
++    margin: 0 0 0.75rem;
++    color: #0f172a;
++    font-size: 1.5rem;
++    font-weight: 700;
++    line-height: 1.25;
++}
++
++main h3 {
++    margin: 0 0 0.5rem;
++    color: #334155;
++    font-size: 1.125rem;
++    font-weight: 700;
++}
++
++main p {
++    margin: 0 0 1rem;
++}
++
++main article p:last-child {
++    margin-bottom: 0;
++}
++
++/* ---------- About: single column on mobile, centred avatar ---------- */
++.about-layout {
++    display: grid;
++    gap: 1.25rem;
++}
++
++.avatar {
++    display: block;
++    width: 8rem;
++    margin: 0 auto;
++    border-radius: 50%;
++}
++
++main aside {
++    padding: 1rem;
++    border-left: 0.25rem solid #1d4ed8;
++    border-radius: 0.375rem;
++    background-color: #f8fafc;
++}
++
++main aside ul {
++    margin: 0;
++    padding-left: 1.25rem;
++    list-style: disc;
++}
++
++/* ---------- Skills: CSS Grid, cards reflow with auto-fit + minmax ---------- */
++.skills-list {
++    display: grid;
++    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
++    gap: 0.75rem;
++    margin: 0;
++    padding: 0;
++    list-style: none;
++}
++
++.skills-list li {
++    padding: 0.85rem 1rem;
++    border: 1px solid #cbd5e1;
++    border-left: 0.25rem solid #1d4ed8;
++    border-radius: 0.375rem;
++    background-color: #f8fafc;
++    font-weight: 600;
++}
++
++/* ---------- Footer ---------- */
++footer {
++    padding: 1.25rem 1rem;
++    background-color: #e2e8f0;
++    color: #334155;
++    text-align: center;
++}
++
++footer p {
++    margin: 0;
++}
++
++/* ---------- Tablet and up (min-width, hand-written) ---------- */
++@media (min-width: 48rem) {
++    main {
++        padding: 2rem 0;
++    }
++
++    main section {
++        margin: 1.5rem 0;
++        padding: 1.75rem 2rem;
++    }
++
++    main h2 {
++        font-size: 1.75rem;
++    }
++
++    .about-layout {
++        grid-template-columns: 10rem 2fr 1fr;
++        align-items: start;
++    }
++
++    .avatar {
++        width: 100%;
++        margin: 0;
++    }
++}
++
++/* ---------- Desktop ---------- */
++@media (min-width: 80rem) {
++    main {
++        padding: 2.5rem 0;
++    }
++
++    .skills-list {
++        grid-template-columns: repeat(5, minmax(0, 1fr));
++    }
++}
+-- 
+2.43.0
+

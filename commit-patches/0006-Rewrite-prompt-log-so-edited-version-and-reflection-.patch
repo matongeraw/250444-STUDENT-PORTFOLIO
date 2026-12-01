@@ -1,0 +1,64 @@
+From 44e461abf72a8a311f21b029d4b6df89a4c0a02a Mon Sep 17 00:00:00 2001
+From: Wayne Matongera <320526924+matongeraw@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 08:30:23 +0000
+Subject: [PATCH 6/7] Rewrite prompt log so edited version and reflection match
+ the published bio
+
+---
+ PROMPT_LOG.md | 29 ++++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
+
+diff --git a/PROMPT_LOG.md b/PROMPT_LOG.md
+index 04474f2..1c17ac3 100644
+--- a/PROMPT_LOG.md
++++ b/PROMPT_LOG.md
+@@ -1,4 +1,6 @@
+-1. Exact AI Prompt
++# Prompt Log
++
++## 1. Exact AI Prompt
+ 
+ I am a first-year/second-year Computer Information Systems student creating a personal portfolio webpage for an HTML5 assignment.
+ 
+@@ -8,25 +10,26 @@ Write a short About Me biography for my personal portfolio website.
+ 
+ Constraints:
+ 
+-Keep it between 80 and 120 words.
+-Make it professional but natural.
+-Avoid exaggerated claims and unrealistic descriptions.
+-Make it suitable for a university student with limited professional experience.
+-Mention my interest in technology, software development and design.
+-Make the writing sound confident but not arrogant.
++- Keep it between 80 and 120 words.
++- Make it professional but natural.
++- Avoid exaggerated claims and unrealistic descriptions.
++- Make it suitable for a university student with limited professional experience.
++- Mention my interest in technology, software development and design.
++- Make the writing sound confident but not arrogant.
+ 
+ Format:
+ Return one polished biography in paragraph form with no heading, bullet points or introduction.
+-I am a Computer Information Systems student with a growing interest in software development, artificial intelligence, UI/UX design, databases, and digital innovation. I enjoy learning how technology can be applied to solve practical real-world problems and improve the way people interact with digital systems. Through my studies, I am developing both technical and creative skills, particularly in programming, web technologies, database management, and design. I am also interested in understanding how businesses and organisations can use technology more effectively. My goal is to continue building my knowledge and experience while creating practical, user-focused solutions that connect technology, design, and real-world needs.
+ 
+-2. AI RAW OUTPUT
++## 2. AI Raw Output
+ 
+ I am a Computer Information Systems student with a growing interest in software development, artificial intelligence, UI/UX design, databases, and digital innovation. I enjoy learning how technology can be applied to solve practical real-world problems and improve the way people interact with digital systems. Through my studies, I am developing both technical and creative skills, particularly in programming, web technologies, database management, and design. I am also interested in understanding how businesses and organisations can use technology more effectively. My goal is to continue building my knowledge and experience while creating practical, user-focused solutions that connect technology, design, and real-world needs.
+ 
+-3. Final Edited Version
++## 3. Final Edited Version (as published in the About section)
+ 
+-I am a Computer Information Systems student with a growing interest in software development, artificial intelligence, UI/UX design, databases, and digital innovation. I enjoy learning how technology can be applied to solve practical real-world problems and improve the way people interact with digital systems. Through my studies, I am developing both technical and creative skills, particularly in programming, web technologies, database management, and design. I am also interested in understanding how businesses and organisations can use technology more effectively. My goal is to continue building my knowledge and experience while creating practical, user-focused solutions that connect technology, design, and real-world needs.
++I'm a Computer Information Systems student with a strong interest in software development, technology design and practical digital solutions. I enjoy how technology can be used to solve real-world problems and improve the way people work and communicate.
++
++My goal is to develop strong technical and creative skills while learning how to connect technology with real business and community needs.
+ 
+-4. Reflection
++## 4. Reflection
+ 
+-I edited the AI-generated biography to make it sound more natural and closer to my actual interests and experience as a Computer Information Systems student. I removed exaggerated statements and focused more on my interests in software development, design, databases, and practical technology solutions. These changes made the biography more realistic, personal, and appropriate for a university student portfolio.
++The raw output was one long paragraph that listed many topics (AI, UI/UX, databases, digital innovation), which read like a keyword list rather than my own voice. I cut it down to two short paragraphs, switched to the contraction "I'm", and kept only the ideas I actually want visitors to see: software development, technology design and connecting technology to real business and community needs. I also changed "growing interest" to "strong interest" and replaced the phrase about "user-focused solutions" with a simpler goal statement so it sounds like me and fits the page.
+-- 
+2.43.0
+

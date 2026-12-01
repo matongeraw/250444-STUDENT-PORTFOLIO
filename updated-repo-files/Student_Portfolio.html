@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of Wayne Matongera, a Computer Information Systems student interested in software development, technology design and practical digital solutions.">
+    <title>Wayne Matongera | CIS Student Portfolio</title>
+    <!-- Tailwind (Play CDN) styles the header and the contact form; styles.css styles everything else -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="bg-slate-900 text-white">
+        <div class="mx-auto flex w-[calc(100%-2rem)] max-w-6xl flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-2xl font-bold sm:text-3xl">Wayne Matongera</h1>
+                <p class="mt-1 text-sm text-slate-200 sm:text-base">Computer Information Systems Student | Technology, Design &amp; Innovation</p>
+            </div>
+            <nav aria-label="Main navigation">
+                <ul class="flex flex-wrap gap-x-6 gap-y-2">
+                    <li><a class="font-semibold underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white" href="#about">About</a></li>
+                    <li><a class="font-semibold underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white" href="#skills">Skills</a></li>
+                    <li><a class="font-semibold underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white" href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
+            <div class="about-layout">
+                <img class="avatar" src="images/avatar.svg" alt="Illustrated avatar showing the initials WM" width="200" height="200">
+                <article>
+                    <h3>Who I Am</h3>
+                    <p>
+                        I'm a Computer Information Systems student with a strong interest in software development, technology design and practical digital solutions.
+                        I enjoy how technology can be used to solve real-world problems and improve the way people work and communicate.
+                    </p>
+                    <p>
+                        My goal is to develop strong technical and creative skills while learning how to connect technology with real business and community needs.
+                    </p>
+                </article>
+                <aside>
+                    <h3>Quick Facts</h3>
+                    <ul>
+                        <li>Programme: Computer Information Systems</li>
+                        <li>Interests: software, design, databases</li>
+                        <li>Get in touch: use the contact form below</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Skills</h2>
+            <ul class="skills-list">
+                <li>HTML and Web Development</li>
+                <li>Python Programming</li>
+                <li>SQL and Database Management</li>
+                <li>UI/UX and Graphic Design</li>
+                <li>Microsoft Office</li>
+            </ul>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact</h2>
+            <p class="mb-4">
+                If you would like to get in touch with me, please complete the contact form below. All fields are required.
+            </p>
+            <form class="grid gap-4 sm:grid-cols-2" action="#" method="post">
+                <div>
+                    <label class="mb-1 block font-semibold" for="name">Full Name</label>
+                    <input class="w-full rounded-md border border-slate-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                           type="text" id="name" name="name" autocomplete="name" required minlength="2" placeholder="e.g. Tendai Moyo">
+                </div>
+                <div>
+                    <label class="mb-1 block font-semibold" for="email">Email</label>
+                    <input class="w-full rounded-md border border-slate-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                           type="email" id="email" name="email" autocomplete="email" required placeholder="name@example.com">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="mb-1 block font-semibold" for="phone">Phone Number</label>
+                    <input class="w-full rounded-md border border-slate-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                           type="tel" id="phone" name="phone" autocomplete="tel" required
+                           pattern="\+?[0-9][0-9 \-]{6,17}" title="Digits, spaces or hyphens, optionally starting with +, e.g. +263 77 123 4567"
+                           placeholder="+263 77 123 4567">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="mb-1 block font-semibold" for="message">Message</label>
+                    <textarea class="min-h-32 w-full rounded-md border border-slate-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                              id="message" name="message" rows="5" required minlength="10"></textarea>
+                </div>
+                <button class="rounded-md bg-blue-700 px-6 py-2 font-semibold text-white hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 sm:w-fit"
+                        type="submit">Submit</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Wayne Matongera. All rights reserved.</p>
+    </footer>
+</body>
+</html>
