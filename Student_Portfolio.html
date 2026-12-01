@@ -5,20 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Personal portfolio of Wayne Matongera, a Computer Information Systems student interested in software development, technology design and practical digital solutions.">
     <title>Wayne Matongera | CIS Student Portfolio</title>
+    <!-- Tailwind (Play CDN) styles the header and the contact form; styles.css styles everything else -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <div>
+    <header class="bg-slate-900 text-white">
+        <div class="mx-auto flex w-[calc(100%-2rem)] max-w-6xl flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <h1>Wayne Matongera</h1>
-                <p>Computer Information Systems Student | Technology, Design &amp; Innovation</p>
+                <h1 class="text-2xl font-bold sm:text-3xl">Wayne Matongera</h1>
+                <p class="mt-1 text-sm text-slate-200 sm:text-base">Computer Information Systems Student | Technology, Design &amp; Innovation</p>
             </div>
             <nav aria-label="Main navigation">
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                <ul class="flex flex-wrap gap-x-6 gap-y-2">
+                    <li><a class="font-semibold underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white" href="#about">About</a></li>
+                    <li><a class="font-semibold underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white" href="#skills">Skills</a></li>
+                    <li><a class="font-semibold underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-white" href="#contact">Contact</a></li>
                 </ul>
             </nav>
         </div>
