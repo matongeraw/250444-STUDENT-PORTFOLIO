@@ -1,9 +1,17 @@
-* {
+/* Custom CSS: page defaults, About layout, skills grid, footer.
+   The header and contact form are styled with Tailwind utilities in the HTML.
+   Selectors are scoped under main so Tailwind's preflight reset cannot override them. */
+
+/* ---------- Base (mobile-first) ---------- */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
 }
 
 body {
@@ -15,6 +23,11 @@ body {
     line-height: 1.6;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 main {
     width: calc(100% - 2rem);
     max-width: 72rem;
@@ -22,7 +35,7 @@ main {
     padding: 1rem 0;
 }
 
-section {
+main section {
     margin: 1rem 0;
     padding: 1.25rem;
     border: 1px solid #cbd5e1;
@@ -31,28 +44,56 @@ section {
     box-shadow: 0 0.25rem 0.75rem rgb(15 23 42 / 6%);
 }
 
-h2 {
+main h2 {
     margin: 0 0 0.75rem;
     color: #0f172a;
     font-size: 1.5rem;
+    font-weight: 700;
     line-height: 1.25;
 }
 
-h3 {
-    margin: 1rem 0 0.5rem;
+main h3 {
+    margin: 0 0 0.5rem;
     color: #334155;
     font-size: 1.125rem;
+    font-weight: 700;
 }
 
-p {
+main p {
     margin: 0 0 1rem;
 }
 
-article p:last-child,
-section > p:last-of-type {
+main article p:last-child {
     margin-bottom: 0;
 }
 
+/* ---------- About: single column on mobile, centred avatar ---------- */
+.about-layout {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.avatar {
+    display: block;
+    width: 8rem;
+    margin: 0 auto;
+    border-radius: 50%;
+}
+
+main aside {
+    padding: 1rem;
+    border-left: 0.25rem solid #1d4ed8;
+    border-radius: 0.375rem;
+    background-color: #f8fafc;
+}
+
+main aside ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+/* ---------- Skills: CSS Grid, cards reflow with auto-fit + minmax ---------- */
 .skills-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -71,12 +112,7 @@ section > p:last-of-type {
     font-weight: 600;
 }
 
-input,
-textarea,
-button {
-    font: inherit;
-}
-
+/* ---------- Footer ---------- */
 footer {
     padding: 1.25rem 1rem;
     background-color: #e2e8f0;
@@ -88,21 +124,33 @@ footer p {
     margin: 0;
 }
 
+/* ---------- Tablet and up (min-width, hand-written) ---------- */
 @media (min-width: 48rem) {
     main {
         padding: 2rem 0;
     }
 
-    section {
+    main section {
         margin: 1.5rem 0;
         padding: 1.75rem 2rem;
     }
 
-    h2 {
+    main h2 {
         font-size: 1.75rem;
+    }
+
+    .about-layout {
+        grid-template-columns: 10rem 2fr 1fr;
+        align-items: start;
+    }
+
+    .avatar {
+        width: 100%;
+        margin: 0;
     }
 }
 
+/* ---------- Desktop ---------- */
 @media (min-width: 80rem) {
     main {
         padding: 2.5rem 0;
