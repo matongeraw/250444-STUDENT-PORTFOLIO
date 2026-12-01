@@ -1,0 +1,23 @@
+From f47e2e52e678d043a3f1618953799ebc94ec89a8 Mon Sep 17 00:00:00 2001
+From: Wayne Matongera <320526924+matongeraw@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 08:30:23 +0000
+Subject: [PATCH 2/7] Add avatar image with meaningful alt text
+
+---
+ images/avatar.svg | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 images/avatar.svg
+
+diff --git a/images/avatar.svg b/images/avatar.svg
+new file mode 100644
+index 0000000..16f059e
+--- /dev/null
++++ b/images/avatar.svg
+@@ -0,0 +1,4 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
++  <rect width="200" height="200" rx="100" fill="#1e3a8a"/>
++  <text x="100" y="124" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" text-anchor="middle" fill="#ffffff">WM</text>
++</svg>
+-- 
+2.43.0
+

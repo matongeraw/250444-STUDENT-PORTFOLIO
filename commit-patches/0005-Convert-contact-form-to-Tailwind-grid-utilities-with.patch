@@ -1,0 +1,64 @@
+From 33481e5cfe2e277a34ecb1cc1318d620a7a5394b Mon Sep 17 00:00:00 2001
+From: Wayne Matongera <320526924+matongeraw@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 08:30:23 +0000
+Subject: [PATCH 5/7] Convert contact form to Tailwind grid utilities with
+ sm:grid-cols-2
+
+---
+ Student_Portfolio.html | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/Student_Portfolio.html b/Student_Portfolio.html
+index a21281f..81c1306 100644
+--- a/Student_Portfolio.html
++++ b/Student_Portfolio.html
+@@ -65,33 +65,33 @@
+ 
+         <section id="contact" aria-labelledby="contact-heading">
+             <h2 id="contact-heading">Contact</h2>
+-            <p>
++            <p class="mb-4">
+                 If you would like to get in touch with me, please complete the contact form below. All fields are required.
+             </p>
+-            <form action="#" method="post">
++            <form class="grid gap-4 sm:grid-cols-2" action="#" method="post">
+                 <div>
+-                    <label for="name">Full Name</label>
+-                    <input
++                    <label class="mb-1 block font-semibold" for="name">Full Name</label>
++                    <input class="w-full rounded-md border border-slate-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                            type="text" id="name" name="name" autocomplete="name" required minlength="2" placeholder="e.g. Tendai Moyo">
+                 </div>
+                 <div>
+-                    <label for="email">Email</label>
+-                    <input
++                    <label class="mb-1 block font-semibold" for="email">Email</label>
++                    <input class="w-full rounded-md border border-slate-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                            type="email" id="email" name="email" autocomplete="email" required placeholder="name@example.com">
+                 </div>
+-                <div>
+-                    <label for="phone">Phone Number</label>
+-                    <input
++                <div class="sm:col-span-2">
++                    <label class="mb-1 block font-semibold" for="phone">Phone Number</label>
++                    <input class="w-full rounded-md border border-slate-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                            type="tel" id="phone" name="phone" autocomplete="tel" required
+                            pattern="\+?[0-9][0-9 \-]{6,17}" title="Digits, spaces or hyphens, optionally starting with +, e.g. +263 77 123 4567"
+                            placeholder="+263 77 123 4567">
+                 </div>
+-                <div>
+-                    <label for="message">Message</label>
+-                    <textarea
++                <div class="sm:col-span-2">
++                    <label class="mb-1 block font-semibold" for="message">Message</label>
++                    <textarea class="min-h-32 w-full rounded-md border border-slate-500 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                               id="message" name="message" rows="5" required minlength="10"></textarea>
+                 </div>
+-                <button
++                <button class="rounded-md bg-blue-700 px-6 py-2 font-semibold text-white hover:bg-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 sm:w-fit"
+                         type="submit">Submit</button>
+             </form>
+         </section>
+-- 
+2.43.0
+
